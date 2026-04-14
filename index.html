@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PawFashion - Dog Clothing Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER / NAV -->
+    <header class="site-header">
+        <div class="logo-wrap">
+            <img src="assets/logo-pawhaus.png" alt="The Paws Logo" class="site-logo">
+</div>
+        <p class="tagline">Stylish Cozy Clothing for Your Best Friend</p>
+    </header>
+
+    <!-- HERO / FORTUNE SECTION -->
+    <section class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2 class="hero-heading">Find Your Dog's Next<br>Outfit Fortune</h2>
+            <p class="hero-sub">Enter your pup's name and discover their fashion destiny</p>
+            <div class="fortune-form">
+                <input
+                    type="text"
+                    id="petName"
+                    class="fortune-input"
+                    placeholder="Enter your dog's name..."
+                    maxlength="30"
+                    autocomplete="off"
+                >
+                <button class="fortune-btn" onclick="generateFortune()">
+                    Reveal Fortune
+                </button>
+            </div>
+            <div id="fortune-error" class="fortune-error" aria-live="polite"></div>
+            <div id="fortune-result" class="fortune-result" aria-live="polite"></div>
+        </div>
+    </section>
+
+    <!-- MAIN STORE -->
+    <main class="store-layout">
+
+        <section class="products-section">
+            <div id="products-container" class="products-grid"></div>
+        </section>
+
+        <aside class="cart-section">
+            <img src="assets/shopping-cart.jpg" alt="Cart Icon" class="cart-icon">
+            <h2>Shopping Cart</h2>
+
+            <div id="cart-container">
+                <p>Your cart is empty.</p>
+            </div>
+
+            <div class="checkout-section">
+                <h2>Checkout</h2>
+                <form id="checkout-form" onsubmit="return processCheckout()">
+                    <input type="text" id="fullName" placeholder="Full Name">
+                    <input type="text" id="email" placeholder="Email Address">
+                    <input type="text" id="phone" placeholder="Phone Number">
+                    <input type="text" id="address" placeholder="Address">
+                    <input type="text" id="city" placeholder="City">
+                    <select id="province">
+                        <option value="">Select Province</option>
+                        <option>Ontario</option>
+                        <option>Quebec</option>
+                        <option>British Columbia</option>
+                        <option>Alberta</option>
+                        <option>Manitoba</option>
+                    </select>
+                    <input type="text" id="postal" placeholder="Postal Code">
+                    <button type="submit">Complete Purchase</button>
+                </form>
+                <h3 id="messageArea"></h3>
+            </div>
+
+            <div id="receipt-container" class="receipt-section"></div>
+        </aside>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
